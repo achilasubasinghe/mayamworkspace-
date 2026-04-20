@@ -1,0 +1,869 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MAYAM WORKSPACE — Where Magic Meets Work</title>
+  <meta name="description" content="MAYAM WORKSPACE is Sri Lanka’s premier 360° Creative & Digital Production House, bridging cinematic storytelling and technical innovation." />
+  <style>
+    :root {
+      --bg: #06070b;
+      --bg-soft: #0c1018;
+      --panel: rgba(255, 255, 255, 0.05);
+      --panel-strong: rgba(255, 255, 255, 0.08);
+      --text: #f4f4f2;
+      --muted: #a9b0bc;
+      --line: rgba(255, 255, 255, 0.11);
+      --accent: #c9a96a;
+      --accent-soft: rgba(201, 169, 106, 0.16);
+      --max: 1200px;
+      --radius: 22px;
+      --shadow: 0 20px 60px rgba(0, 0, 0, 0.35);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background:
+        radial-gradient(circle at top left, rgba(201, 169, 106, 0.09), transparent 30%),
+        radial-gradient(circle at 80% 20%, rgba(92, 103, 172, 0.12), transparent 24%),
+        linear-gradient(180deg, #05060a 0%, #070a10 42%, #05060a 100%);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    .container {
+      width: min(calc(100% - 40px), var(--max));
+      margin: 0 auto;
+    }
+
+    .section {
+      padding: 100px 0;
+      position: relative;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--accent);
+      font-size: 0.82rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      margin-bottom: 18px;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 42px;
+      height: 1px;
+      background: var(--accent);
+      opacity: 0.8;
+    }
+
+    h1, h2, h3, h4 {
+      line-height: 1.1;
+      letter-spacing: -0.03em;
+    }
+
+    h1 {
+      font-size: clamp(3.2rem, 8vw, 6.8rem);
+      font-weight: 800;
+    }
+
+    h2 {
+      font-size: clamp(2rem, 4vw, 3.5rem);
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+
+    h3 {
+      font-size: 1.3rem;
+      font-weight: 600;
+      margin-bottom: 14px;
+    }
+
+    p {
+      color: var(--muted);
+      font-size: 1rem;
+    }
+
+    .lead {
+      font-size: 1.1rem;
+      max-width: 720px;
+    }
+
+    .btn-row {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-top: 34px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 52px;
+      padding: 0 24px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      font-weight: 600;
+      transition: 0.25s ease;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #111;
+      box-shadow: 0 10px 24px rgba(201, 169, 106, 0.22);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 14px 28px rgba(201, 169, 106, 0.28);
+    }
+
+    .btn-secondary {
+      border-color: var(--line);
+      background: rgba(255,255,255,0.02);
+      color: var(--text);
+    }
+
+    .btn-secondary:hover {
+      border-color: rgba(255,255,255,0.24);
+      background: rgba(255,255,255,0.05);
+    }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(16px);
+      background: rgba(4, 6, 10, 0.65);
+      border-bottom: 1px solid rgba(255,255,255,0.05);
+    }
+
+    .nav {
+      min-height: 78px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 0;
+    }
+
+    .brand-logo {
+      height: 56px;
+      width: auto;
+      display: block;
+      filter: drop-shadow(0 8px 20px rgba(0, 0, 0, 0.22));
+    }
+
+    .brand-title {
+      font-size: 1rem;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+    }
+
+    .brand-sub {
+      font-size: 0.75rem;
+      color: var(--muted);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      color: #d9dde5;
+      font-size: 0.95rem;
+    }
+
+    .nav-links a:hover {
+      color: white;
+    }
+
+    .hero {
+      min-height: calc(100vh - 78px);
+      display: flex;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(120deg, rgba(6, 7, 11, 0.78) 28%, rgba(6, 7, 11, 0.38) 100%),
+        url('https://images.unsplash.com/photo-1492691527719-9d1e07e534b4?auto=format&fit=crop&w=1600&q=80') center/cover;
+      opacity: 0.42;
+      transform: scale(1.04);
+    }
+
+    .hero-grid {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 48px;
+      align-items: center;
+      padding: 90px 0;
+    }
+
+    .hero-copy p {
+      margin-top: 24px;
+    }
+
+    .hero-card {
+      border: 1px solid var(--line);
+      background: linear-gradient(180deg, rgba(255,255,255,0.08), rgba(255,255,255,0.03));
+      border-radius: 28px;
+      padding: 30px;
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-card::after {
+      content: "";
+      position: absolute;
+      inset: auto -30px -30px auto;
+      width: 180px;
+      height: 180px;
+      background: radial-gradient(circle, rgba(201,169,106,0.18), transparent 70%);
+    }
+
+    .showcase {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .showcase div {
+      min-height: 140px;
+      border-radius: 20px;
+      border: 1px solid rgba(255,255,255,0.08);
+      background:
+        linear-gradient(180deg, rgba(255,255,255,0.08), rgba(255,255,255,0.02)),
+        radial-gradient(circle at top right, rgba(201,169,106,0.14), transparent 45%),
+        #0b0f17;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+    }
+
+    .showcase span {
+      color: var(--accent);
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      margin-bottom: 6px;
+    }
+
+    .showcase strong {
+      font-size: 1.05rem;
+      font-weight: 600;
+    }
+
+    .intro-strip {
+      padding: 24px 0 0;
+    }
+
+    .intro-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+
+    .intro-item {
+      padding: 24px;
+      border-radius: 20px;
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,0.03);
+      text-align: center;
+    }
+
+    .intro-item strong {
+      display: block;
+      font-size: 1.2rem;
+      margin-bottom: 8px;
+    }
+
+    .about-grid,
+    .contact-grid,
+    .why-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      align-items: start;
+    }
+
+    .about-card,
+    .contact-card {
+      padding: 30px;
+      border-radius: var(--radius);
+      background: rgba(255,255,255,0.03);
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow);
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+      margin-top: 26px;
+    }
+
+    .stat {
+      padding: 20px 22px;
+      border-radius: 18px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,255,255,0.02));
+      border: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .stat strong {
+      display: block;
+      margin-bottom: 6px;
+      font-size: 1rem;
+    }
+
+    .services-grid {
+      margin-top: 40px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .service-card,
+    .why-card {
+      padding: 28px;
+      border-radius: 22px;
+      border: 1px solid var(--line);
+      background: linear-gradient(180deg, rgba(255,255,255,0.05), rgba(255,255,255,0.02));
+      transition: transform 0.25s ease, border-color 0.25s ease, background 0.25s ease;
+    }
+
+    .service-card:hover,
+    .why-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(201,169,106,0.42);
+      background: linear-gradient(180deg, rgba(255,255,255,0.08), rgba(255,255,255,0.03));
+    }
+
+    .service-number {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+
+    .service-card p,
+    .why-card p,
+    .contact-card p,
+    .about-card p {
+      margin-top: 0;
+    }
+
+    .statement {
+      padding: 44px;
+      border: 1px solid var(--line);
+      border-radius: 30px;
+      background:
+        linear-gradient(135deg, rgba(201,169,106,0.12), rgba(255,255,255,0.03)),
+        rgba(255,255,255,0.03);
+      text-align: center;
+      box-shadow: var(--shadow);
+    }
+
+    .statement h2 {
+      max-width: 900px;
+      margin: 0 auto 14px;
+    }
+
+    .why-stack {
+      display: grid;
+      gap: 18px;
+    }
+
+    .process-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      margin-top: 40px;
+    }
+
+    .process-step {
+      padding: 26px;
+      border-radius: 20px;
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,0.03);
+      position: relative;
+    }
+
+    .process-step span {
+      display: inline-block;
+      color: var(--accent);
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      margin-bottom: 12px;
+    }
+
+    .contact-list {
+      display: grid;
+      gap: 18px;
+      margin-top: 28px;
+    }
+
+    .contact-item {
+      padding-bottom: 16px;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .contact-item small {
+      display: block;
+      color: var(--muted);
+      margin-bottom: 4px;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      font-size: 0.74rem;
+    }
+
+    .contact-item strong {
+      font-size: 1.06rem;
+    }
+
+    .contact-form {
+      display: grid;
+      gap: 14px;
+    }
+
+    .contact-form input,
+    .contact-form textarea,
+    .contact-form select {
+      width: 100%;
+      border: 1px solid rgba(255,255,255,0.09);
+      background: rgba(255,255,255,0.03);
+      color: var(--text);
+      border-radius: 16px;
+      padding: 16px 18px;
+      outline: none;
+    }
+
+    .contact-form input::placeholder,
+    .contact-form textarea::placeholder {
+      color: #8891a1;
+    }
+
+    .contact-form textarea {
+      min-height: 140px;
+      resize: vertical;
+    }
+
+    footer {
+      padding: 34px 0 48px;
+      border-top: 1px solid rgba(255,255,255,0.07);
+      background: rgba(0,0,0,0.16);
+    }
+
+    .footer-grid {
+      display: flex;
+      justify-content: space-between;
+      gap: 24px;
+      align-items: flex-end;
+      flex-wrap: wrap;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+      color: var(--muted);
+    }
+
+    .footer-links a:hover {
+      color: var(--text);
+    }
+
+    @media (max-width: 1100px) {
+      .hero-grid,
+      .about-grid,
+      .contact-grid,
+      .why-grid,
+      .services-grid,
+      .process-grid,
+      .intro-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .services-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .brand-logo {
+        height: 46px;
+      }
+      .nav {
+        flex-direction: column;
+        align-items: flex-start;
+        justify-content: center;
+        padding: 16px 0;
+      }
+
+      .nav-links {
+        gap: 14px;
+        flex-wrap: wrap;
+      }
+
+      .hero-grid,
+      .about-grid,
+      .contact-grid,
+      .why-grid,
+      .intro-grid,
+      .services-grid,
+      .process-grid,
+      .showcase {
+        grid-template-columns: 1fr;
+      }
+
+      .section {
+        padding: 76px 0;
+      }
+
+      .hero {
+        min-height: auto;
+      }
+
+      .hero-grid {
+        padding: 70px 0 80px;
+      }
+
+      .statement {
+        padding: 30px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav">
+      <a href="#top" class="brand">
+        <img src="MAYAM - LOGO.svg" alt="MAYAM WORKSPACE Logo" class="brand-logo" />
+      </a>
+
+      <nav class="nav-links">
+        <a href="#about">About</a>
+        <a href="#services">Services</a>
+        <a href="#why">Why Us</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="eyebrow">Creative • Digital • Production</div>
+          <h1>MAYAM<br />WORKSPACE</h1>
+          <p class="lead"><strong style="color:var(--text); font-weight:600;">Where Magic Meets Work</strong></p>
+          <p class="lead">Sri Lanka’s premier 360° Creative &amp; Digital Production House. We bridge the gap between cinematic storytelling and technical innovation to transform your vision into a powerful brand reality.</p>
+
+          <div class="btn-row">
+            <a class="btn btn-primary" href="#contact">Start a Project</a>
+            <a class="btn btn-secondary" href="#services">View Services</a>
+          </div>
+        </div>
+
+        <div class="hero-card">
+          <div class="showcase">
+            <div>
+              <span>Film</span>
+              <strong>Cinematic Production</strong>
+            </div>
+            <div>
+              <span>Advertising</span>
+              <strong>High-Impact TVCs &amp; Ads</strong>
+            </div>
+            <div>
+              <span>Technology</span>
+              <strong>Web &amp; App Development</strong>
+            </div>
+            <div>
+              <span>Brand</span>
+              <strong>Design, Identity &amp; Growth</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="intro-strip">
+      <div class="container intro-grid">
+        <div class="intro-item">
+          <strong>360° Solutions</strong>
+          <p>One creative ecosystem for production, branding, technology, and growth.</p>
+        </div>
+        <div class="intro-item">
+          <strong>Cinematic Quality</strong>
+          <p>Premium visual standards shaped by storytelling and intentional craft.</p>
+        </div>
+        <div class="intro-item">
+          <strong>Digital Precision</strong>
+          <p>Modern execution across websites, apps, and performance-focused systems.</p>
+        </div>
+        <div class="intro-item">
+          <strong>Business Impact</strong>
+          <p>Every creative output is aligned with real objectives and measurable value.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="about">
+      <div class="container about-grid">
+        <div>
+          <div class="eyebrow">About Us</div>
+          <h2>Who We Are</h2>
+          <p class="lead">MAYAM WORKSPACE is a multidisciplinary production house operating at the intersection of Media, Advertising, and Information Technology. We do not simply create visuals — we build experiences.</p>
+          <p style="margin-top: 20px; max-width: 720px;">Powered by modern digital tools, we provide a seamless, one-stop solution for brands that want to lead rather than follow. From high-end cinematic production to complex digital ecosystems, we combine structure, strategy, and creativity to move your business forward.</p>
+        </div>
+
+        <div class="about-card">
+          <h3>Built for brands that want more than content.</h3>
+          <p>MAYAM WORKSPACE brings together visual storytelling, design thinking, software execution, and marketing strategy in one integrated system.</p>
+
+          <div class="stats">
+            <div class="stat">
+              <strong>One-Roof Execution</strong>
+              <p>From concept development and scripts to design systems, web experiences, and campaigns.</p>
+            </div>
+            <div class="stat">
+              <strong>Premium Creative Direction</strong>
+              <p>A refined visual language shaped by cinematic discipline and brand clarity.</p>
+            </div>
+            <div class="stat">
+              <strong>Modern Workflow Advantage</strong>
+              <p>AI-assisted processes and current technology stacks that accelerate quality and efficiency.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="services">
+      <div class="container">
+        <div class="eyebrow">Our Core Services</div>
+        <h2>The 360° Spectrum</h2>
+        <p class="lead">A complete creative and digital service architecture designed for ambitious brands, campaigns, and products.</p>
+
+        <div class="services-grid">
+          <article class="service-card">
+            <div class="service-number">I</div>
+            <h3>Film Production</h3>
+            <p>Cinematic storytelling at its finest. From narrative features to high-end documentaries, we bring professional-grade production value to every frame.</p>
+          </article>
+
+          <article class="service-card">
+            <div class="service-number">II</div>
+            <h3>Advertising &amp; TVC Production</h3>
+            <p>We create commercials that convert. Our TVCs and digital ads are designed to capture attention, build emotional connections, and drive real business results.</p>
+          </article>
+
+          <article class="service-card">
+            <div class="service-number">III</div>
+            <h3>Web &amp; App Development</h3>
+            <p>Where code meets craft. We build fast, responsive, and visually refined websites and mobile applications that deliver a premium user experience.</p>
+          </article>
+
+          <article class="service-card">
+            <div class="service-number">IV</div>
+            <h3>Graphic Design &amp; Branding</h3>
+            <p>We shape visual identities that stand out. From logo refinement to brand guidelines and full visual systems, we make your business instantly recognizable.</p>
+          </article>
+
+          <article class="service-card">
+            <div class="service-number">V</div>
+            <h3>Digital Marketing</h3>
+            <p>Strategic growth for the digital age. From social media management to data-driven campaigns, we ensure your message reaches the right audience at the right time.</p>
+          </article>
+
+          <article class="service-card">
+            <div class="service-number">∞</div>
+            <h3>Integrated Creative Direction</h3>
+            <p>We connect storytelling, design, technology, and marketing into a coherent brand system built for long-term relevance.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="statement">
+          <h2>We combine cinematic storytelling, digital strategy, and modern technology under one creative roof.</h2>
+          <p class="lead" style="margin: 0 auto;">Every project is designed to look exceptional, function effectively, and move your brand toward measurable growth.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="why">
+      <div class="container why-grid">
+        <div>
+          <div class="eyebrow">Why Choose Us</div>
+          <h2>Why Choose MAYAM WORKSPACE?</h2>
+          <p class="lead">We treat creativity as a serious business asset. That means premium aesthetics, technical depth, and strategic alignment in every deliverable.</p>
+        </div>
+
+        <div class="why-stack">
+          <article class="why-card">
+            <h3>Integrated Ecosystem</h3>
+            <p>A true 360° creative partner handling everything from film scripts to software development under one roof.</p>
+          </article>
+          <article class="why-card">
+            <h3>Cinematic Excellence</h3>
+            <p>We bring a high-end film aesthetic to every project, ensuring your brand looks premium, intentional, and memorable.</p>
+          </article>
+          <article class="why-card">
+            <h3>Future-Ready Technology</h3>
+            <p>We use AI-assisted workflows and modern technology stacks to keep your brand ahead of the curve.</p>
+          </article>
+          <article class="why-card">
+            <h3>Strategic Execution</h3>
+            <p>We treat creativity as a business tool, making sure every output is aligned with your goals and built for real-world impact.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="process">
+      <div class="container">
+        <div class="eyebrow">How We Work</div>
+        <h2>A Refined Project Flow</h2>
+        <p class="lead">A structured process that keeps creative ambition aligned with execution quality.</p>
+
+        <div class="process-grid">
+          <div class="process-step">
+            <span>01</span>
+            <h3>Discovery</h3>
+            <p>We understand your brand, goals, audience, and business context before production begins.</p>
+          </div>
+          <div class="process-step">
+            <span>02</span>
+            <h3>Strategy</h3>
+            <p>We shape the creative and technical direction to ensure clarity, cohesion, and purpose.</p>
+          </div>
+          <div class="process-step">
+            <span>03</span>
+            <h3>Production</h3>
+            <p>We execute across film, design, development, and campaign assets with premium attention to detail.</p>
+          </div>
+          <div class="process-step">
+            <span>04</span>
+            <h3>Launch</h3>
+            <p>We deliver polished outputs that are ready to perform in the real market.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="contact">
+      <div class="container contact-grid">
+        <div>
+          <div class="eyebrow">Contact Us</div>
+          <h2>Ready to start your next big project?</h2>
+          <p class="lead">Let’s bring the magic to your work.</p>
+
+          <div class="contact-list">
+            <div class="contact-item">
+              <small>Phone</small>
+              <strong><a href="tel:+94779150011">+94 77 915 0011</a></strong>
+            </div>
+            <div class="contact-item">
+              <small>WhatsApp</small>
+              <strong><a href="https://wa.me/94755555740" target="_blank" rel="noopener">+94 75 555 5740</a></strong>
+            </div>
+            <div class="contact-item">
+              <small>Email</small>
+              <strong><a href="mailto:mayamworkspace@gmail.com">mayamworkspace@gmail.com</a></strong>
+            </div>
+            <div class="contact-item">
+              <small>Location</small>
+              <strong>Sri Lanka</strong>
+            </div>
+          </div>
+        </div>
+
+        <div class="contact-card">
+          <h3>Send an inquiry</h3>
+          <p style="margin-bottom: 20px;">Tell us about your project, and we’ll help shape the right creative and technical direction.</p>
+
+          <form class="contact-form">
+            <input type="text" placeholder="Your Name" />
+            <input type="email" placeholder="Email Address" />
+            <select>
+              <option selected disabled>Project Type</option>
+              <option>Film Production</option>
+              <option>Advertising & TVC Production</option>
+              <option>Web & App Development</option>
+              <option>Graphic Design & Branding</option>
+              <option>Digital Marketing</option>
+            </select>
+            <textarea placeholder="Tell us about your project"></textarea>
+            <button type="submit" class="btn btn-primary">Submit Inquiry</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-grid">
+      <div class="brand" style="gap:0; align-items:center;">
+        <img src="MAYAM - LOGO.svg" alt="MAYAM WORKSPACE Logo" class="brand-logo" />
+      </div>
+
+      <div class="footer-links">
+        <a href="#about">About</a>
+        <a href="#services">Services</a>
+        <a href="#why">Why Choose Us</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
